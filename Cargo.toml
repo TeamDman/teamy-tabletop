@@ -1,0 +1,109 @@
+[workspace]
+members = ["server"]
+default-members = ["."]
+resolver = "3"
+
+[package]
+name = "teamy-tabletop"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+authors = ["TeamDman"]
+description = "Authenticated commands for a shared, rules-agnostic tabletop"
+license = "MPL-2.0"
+readme = "README.md"
+repository = "https://github.com/TeamDman/teamy-tabletop"
+keywords = ["tabletop", "cli", "spacetimedb"]
+categories = ["command-line-utilities", "games"]
+publish = false
+
+[dependencies]
+arbitrary = { version = "1.4.1", features = ["derive"] }
+jiff = "1.0.3"
+color-eyre = "0.6.5"
+eyre = "0.6.12"
+tracing = "0.1.41"
+tracing-subscriber = { version = "0.3.19", features = ["env-filter"] }
+teamy-tracing = "=0.3.1"
+tracing-tracy = { version = "0.11", optional = true, default-features = false, features = ["enable", "system-tracing", "context-switch-tracing", "sampling", "code-transfer", "callstack-inlines", "only-localhost"] }
+directories-next = "2"
+tokio = { version = "1.49.0", features = ["rt", "net", "time"] }
+teamy-cancellation = { version = "=0.8.5", features = ["async", "figue", "arbitrary", "io"] }
+facet = { package = "teamy-facet", version = "=0.50.0-rc.11", features = ["uuid", "compact_str", "jiff", "net", "tuples-12"] }
+facet-csv = { package = "teamy-facet-csv", version = "=0.50.0-rc.13" }
+facet-json = { package = "teamy-facet-json", version = "=0.50.0-rc.13" }
+facet-pretty = { package = "teamy-facet-pretty", version = "=0.50.0-rc.9" }
+figue = { package = "teamy-figue", version = "=6.0.0-rc.10", features = ["arbitrary"] }
+
+reqwest = { version = "=0.13.5", default-features = false }
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "=0.62.2", features = [
+    "Win32_Globalization",
+    "Win32_Foundation",
+    "Win32_System_Console",
+    "Win32_Security_Cryptography",
+] }
+
+[features]
+tracy = ["dep:tracing-tracy"]
+
+[build-dependencies]
+embed-resource = { package = "teamy-embed-resource", version = "=0.1.0", default-features = false }
+
+[patch.crates-io]
+# Tabletop uses the public Figue revision with command result shape inspection.
+teamy-figue = { git = "https://github.com/TeamDman/figue", rev = "a4502929ab79bfc2a90e8212d8532bffc57826c5" }
+
+[workspace.lints.rust]
+ambiguous_negative_literals = "warn"
+unfulfilled_lint_expectations = "deny"
+missing_debug_implementations = "warn"
+redundant_imports = "warn"
+redundant_lifetimes = "warn"
+trivial_numeric_casts = "warn"
+unsafe_op_in_unsafe_fn = "warn"
+unused_lifetimes = "warn"
+
+[workspace.lints.clippy]
+expect_used = "deny"
+unwrap_used = "deny"
+disallowed_types = "deny"
+absolute_paths = "warn"
+disallowed_macros = "deny"
+disallowed_methods = "deny"
+cargo = { level = "warn", priority = -1 }
+complexity = { level = "warn", priority = -1 }
+correctness = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+perf = { level = "warn", priority = -1 }
+style = { level = "warn", priority = -1 }
+suspicious = { level = "warn", priority = -1 }
+multiple_crate_versions = "allow" # turn this off periodically to see how bad it has gotten :P
+# nursery = { level = "warn", priority = -1 }  # optional, might cause more false positives
+multiple_unsafe_ops_per_block = "deny"
+module_inception = "allow"
+allow_attributes = "deny"
+allow_attributes_without_reason = "warn"
+as_pointer_underscore = "warn"
+assertions_on_result_states = "warn"
+clone_on_ref_ptr = "warn"
+deref_by_slicing = "warn"
+disallowed_script_idents = "allow" # facet macros use Unicode identifiers
+empty_drop = "warn"
+empty_enum_variants_with_brackets = "warn"
+empty_structs_with_brackets = "warn"
+fn_to_numeric_cast_any = "warn"
+if_then_some_else_none = "warn"
+map_err_ignore = "warn"
+redundant_type_annotations = "warn"
+renamed_function_params = "warn"
+semicolon_outside_block = "warn"
+undocumented_unsafe_blocks = "warn"
+unnecessary_safety_comment = "warn"
+unnecessary_safety_doc = "warn"
+unneeded_field_pattern = "warn"
+unused_result_ok = "warn"
+
+[lints]
+workspace = true

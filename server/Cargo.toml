@@ -1,0 +1,21 @@
+[package]
+name = "teamy-tabletop-server"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+license = "MPL-2.0"
+description = "SpacetimeDB authority for Teamy Tabletop"
+repository = "https://github.com/TeamDman/teamy-tabletop"
+readme = "../README.md"
+keywords = ["tabletop", "spacetimedb"]
+categories = ["games"]
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+spacetimedb = { version = "=2.10.2", default-features = false }
+
+[lints]
+workspace = true
