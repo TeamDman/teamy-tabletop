@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Teamy Tabletop</title>
+  <link rel="icon" href="/art.svg#brand" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.mjs"></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="brand"><svg aria-hidden="true"><use href="/art.svg#brand"/></svg> Teamy <i>Tabletop</i></div>
+    <div class="route" id="route" hidden>
+      <span id="lobby"></span>
+      <select aria-label="Current table" id="tables"></select>
+      <button data-action="new" title="New table" aria-label="New table"><svg><use href="/art.svg#plus"/></svg></button>
+    </div>
+    <span class="link-state" id="connection" role="status" data-status="connecting">Connecting</span>
+    <button class="self" data-action="identity" id="profile" disabled>Player ID</button>
+  </header>
+  <div class="notice" id="notice" role="alert" hidden></div>
+  <main id="waiting" class="waiting"><svg><use href="/art.svg#star"/></svg><h1>Connecting to the table…</h1><p id="connection-hint"></p><button data-action="retry">Reconnect</button></main>
+  <main id="landing" hidden>
+    <div class="welcome">
+      <section class="pitch">
+        <div class="eyebrow">Local play <span>✦</span> Shared tables</div>
+        <h1>Pull up <br>a <em>chair.</em></h1>
+        <p>Deal a hand, move a piece, make your own rules. Invite people and agents to the same table.</p>
+        <button class="primary" data-action="new"><svg><use href="/art.svg#plus"/></svg> Start a table</button>
+        <div class="guest">
+          <strong>Joining a friend?</strong>
+          <p>Send your player ID to the host. Your invitation will appear here.</p>
+          <button class="copy" data-action="identity"><svg><use href="/art.svg#copy"/></svg> My player ID</button>
+        </div>
+      </section>
+      <div class="cover" aria-hidden="true">
+        <div class="orbit"><svg><use href="/art.svg#star"/></svg></div>
+        <div class="fan">
+          <div class="print pine"><b>Ⅰ</b><svg><use href="/art.svg#summit"/></svg><span>The Peak</span></div>
+          <div class="print sienna"><b>Ⅱ</b><svg><use href="/art.svg#sun"/></svg><span>The Sun</span></div>
+          <div class="print ink"><b>Ⅲ</b><svg><use href="/art.svg#bloom"/></svg><span>The Bloom</span></div>
+        </div>
+        <div class="chip first">5</div><div class="chip second">1</div>
+        <span class="caption">TEAMY TABLETOP &nbsp; / &nbsp; OPEN PLAY</span>
+      </div>
+    </div>
+  </main>
+  <main id="workspace" hidden>
+    <section class="surface" aria-label="Play area">
+      <nav class="tools" aria-label="Create objects">
+        <button data-action="card"><svg><use href="/art.svg#card"/></svg> Card</button>
+        <button data-action="token"><svg><use href="/art.svg#token"/></svg> Token</button>
+        <button data-action="deck"><svg><use href="/art.svg#deck"/></svg> Import deck</button>
+        <span id="selection-info"></span>
+      </nav>
+      <div class="board-frame">
+        <div id="board" tabindex="0" aria-label="Shared play surface. Drag pieces or select a group. Q and E rotate. Arrow keys move.">
+          <div class="mark" aria-hidden="true"><svg><use href="/art.svg#star"/></svg></div>
+          <div id="empty" hidden>Start with a card, token or deck</div>
+          <div id="pieces"></div>
+          <div id="marquee" hidden></div>
+        </div>
+      </div>
+      <section class="hand-tray">
+        <div><h2>My hand <span id="hand-count"></span></h2><small id="hand-caption">Private by default</small></div>
+        <div id="hand"></div>
+      </section>
+    </section>
+    <aside>
+      <section class="roster">
+        <div class="row"><h2>Seats <span id="seats-count"></span></h2><button id="invite" class="link" data-action="invite">+ Invite</button></div>
+        <div id="seats"></div>
+      </section>
+      <section class="inspector">
+        <h2 id="item-label">Table tools</h2>
+        <div id="details"></div>
+        <div id="actions"></div>
+      </section>
+      <section class="conversation">
+        <h2>Table chat</h2>
+        <div id="messages" role="log" aria-live="polite"></div>
+        <form id="chat">
+          <input id="chat-text" name="text" required autocomplete="off" placeholder="Message the table" aria-label="Message the table">
+          <button class="primary" type="submit" aria-label="Send"><svg><use href="/art.svg#send"/></svg></button>
+        </form>
+      </section>
+    </aside>
+  </main>
+  <section id="invitations" aria-label="Pending invitations" hidden></section>
+  <dialog id="modal" aria-labelledby="modal-title">
+    <form id="editor">
+      <div class="row"><h2 id="modal-title"></h2><button type="button" class="close" aria-label="Close" data-action="close">×</button></div>
+      <div id="fields"></div>
+      <p id="form-error" role="alert" hidden></p>
+      <button class="primary" type="submit" id="confirm">Continue</button>
+    </form>
+  </dialog>
+</body>
+</html>

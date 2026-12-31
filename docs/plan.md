@@ -4,6 +4,8 @@ A lobby is a place to meet. A table is a separate set of seats, objects and conv
 
 ## First playable slice
 
+The steps below are implemented locally. [Verification](verification.md) covers the tested paths and limitations.
+
 1. Start one local SpacetimeDB process with its own data and signing keys. Build the Rust module and CLI from the locked workspace. Keep test and development databases separate.
 2. Give each CLI profile and each browser session a distinct local identity. Let a host invite a specific identity to an empty seat. Let the recipient accept. Test outsider access and invitations before exposing card data.
 3. Project each table to its seated viewers. Separate logical location and ownership from board coordinates and orientation. Observe an object move from a CLI profile in a connected browser, then issue the same operation in the browser.

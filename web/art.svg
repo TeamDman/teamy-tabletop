@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <symbol id="brand" viewBox="0 0 40 40">
+    <rect x="6" y="7" width="21" height="27" rx="3" fill="none" stroke="currentColor" stroke-width="2.2" transform="rotate(-15 16 21)"/>
+    <g transform="rotate(12 23 20)">
+      <rect x="12" y="5" width="21" height="29" rx="3" fill="currentColor" stroke="#143e37" stroke-width="2"/>
+      <path d="M22.5 11Q23 19 29 19.5Q23 20 22.5 28Q22 20 16 19.5Q22 19 22.5 11" fill="#143e37"/>
+    </g>
+  </symbol>
+  <symbol id="sun" viewBox="0 0 100 100">
+    <g fill="none" stroke="currentColor" stroke-width="1.7">
+      <circle cx="50" cy="50" r="25"/>
+      <circle cx="50" cy="50" r="20"/>
+      <path id="beam" d="M50 3L53 21H47ZM26.5 9.3L38 23.4L33 26.4ZM9.3 26.5L26.4 33L23.4 38Z" fill="currentColor"/>
+      <use href="#beam" transform="rotate(90 50 50)"/>
+      <use href="#beam" transform="rotate(180 50 50)"/>
+      <use href="#beam" transform="rotate(270 50 50)"/>
+      <path d="M38 47q4 -3 7 0M55 47q4 -3 7 0M44 56q6 5 12 0" stroke-linecap="round"/>
+      <path d="M39 15l2 5M15 39l5 2M61 15l-2 5M85 39l-5 2M15 61l5-2M85 61l-5-2M39 85l2-5M61 85l-2-5"/>
+    </g>
+  </symbol>
+  <symbol id="summit" viewBox="0 0 100 100">
+    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="50" cy="50" r="45"/>
+      <path d="M8 66L31 35L46 55L61 28L92 66M15 78H84M22 84H77M10 71H89M31 35L24 54L32 48L39 58M61 28L50 59L63 48L72 54L69 38"/>
+      <circle cx="40" cy="23" r="7" fill="currentColor"/>
+      <path d="M25 73L16 73M62 68L73 57M49 68L64 55M74 67L79 62"/>
+    </g>
+  </symbol>
+  <symbol id="bloom" viewBox="0 0 100 100">
+    <g fill="none" stroke="currentColor" stroke-width="2">
+      <path id="petal" d="M50 8C23 29 45 44 50 50C55 44 77 29 50 8Z"/>
+      <use href="#petal" transform="rotate(45 50 50)"/>
+      <use href="#petal" transform="rotate(90 50 50)"/>
+      <use href="#petal" transform="rotate(135 50 50)"/>
+      <use href="#petal" transform="rotate(180 50 50)"/>
+      <use href="#petal" transform="rotate(225 50 50)"/>
+      <use href="#petal" transform="rotate(270 50 50)"/>
+      <use href="#petal" transform="rotate(315 50 50)"/>
+      <circle cx="50" cy="50" r="10" fill="currentColor"/>
+      <circle cx="50" cy="50" r="47"/>
+    </g>
+  </symbol>
+  <symbol id="star" viewBox="0 0 100 100">
+    <g fill="none" stroke="currentColor" stroke-width="1.6">
+      <circle cx="50" cy="50" r="36"/>
+      <circle cx="50" cy="50" r="32"/>
+      <path d="M50 2L60 40L98 50L60 60L50 98L40 60L2 50L40 40Z"/>
+      <path d="M50 20L56 44L80 50L56 56L50 80L44 56L20 50L44 44Z" fill="currentColor"/>
+      <path d="M13 13L36 36M87 13L64 36M13 87L36 64M87 87L64 64"/>
+    </g>
+  </symbol>
+  <symbol id="copy" viewBox="0 0 24 24">
+    <g stroke="currentColor" stroke-width="1.7" fill="none">
+      <rect x="8" y="8" width="12" height="13" rx="2"/>
+      <path d="M5 16H4a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2h10a1 1 0 0 1 1 1v1"/>
+    </g>
+  </symbol>
+  <symbol id="plus" viewBox="0 0 24 24">
+    <path d="M12 4V20M4 12H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="card" viewBox="0 0 24 24">
+    <rect width="14" height="19" x="5" y="2.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.7" transform="rotate(12 12 12)"/>
+    <path d="M12 7L15 12L12 17L9 12Z" fill="currentColor"/>
+  </symbol>
+  <symbol id="deck" viewBox="0 0 24 24">
+    <path d="M2 8L12 3L22 8L12 13ZM2 12L12 17L22 12M2 16L12 21L22 16" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.7" fill="none"/>
+  </symbol>
+  <symbol id="token" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7" fill="none"/>
+    <circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="1.7" fill="none"/>
+  </symbol>
+  <symbol id="send" viewBox="0 0 24 24">
+    <path d="M12 20V4M5 11L12 4L19 11" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+  </symbol>
+</svg>
